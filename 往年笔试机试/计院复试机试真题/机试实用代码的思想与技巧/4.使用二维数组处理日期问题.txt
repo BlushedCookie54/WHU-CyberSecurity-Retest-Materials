@@ -1,0 +1,30 @@
+计算输入日期是当年的哪一天
+
+日期问题想到二维数组
+
+#include<iostream>
+#include<cstdio>
+
+using namespace std;
+
+int dayt[2][13]={	//最重要的就是这个二维数组的应用
+    {0,31,28,31,30,31,30,31,31,30,31,30,31},
+    {0,31,29,31,30,31,30,31,31,30,31,30,31}
+};
+
+bool isRunYear(int year){
+    return(year%4==0&&year&100!=0)||(year%400==0);
+}
+
+int main(){
+    int year,month,day;
+    while(scanf("%d%d%d",&year,&month,&day)!=EOF){
+        int number=0;
+        int row=isRunYear(year);
+        for(int i=0;i<month;++i){
+            number=number+dayt[row][i];
+        }
+        number=number+day;
+        printf("%d\n",number);
+    }
+}

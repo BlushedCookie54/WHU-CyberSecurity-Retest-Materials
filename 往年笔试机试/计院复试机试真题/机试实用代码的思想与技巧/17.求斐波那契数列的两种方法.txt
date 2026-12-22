@@ -1,0 +1,23 @@
+1.递归的方法
+
+int feibo(int n){		//求斐波那契数列的第n项，使用递归
+	if(n==1||n==2){
+		return 1;
+	}else{
+		return feibo(n-1)+feibo(n-2);
+	}
+}
+
+
+2.非递归
+
+int a=1,b=1,cou=0;
+    int sum[30];	//声明一个数组，这里求的是斐波那契数列的前三十项
+    sum[0]=a;
+    sum[1]=b;
+    for(int i=2;i<=29;++i){	//使用for循环求
+        int c=a+b;
+        a=b;
+        b=c;
+        sum[i]=c;
+    }

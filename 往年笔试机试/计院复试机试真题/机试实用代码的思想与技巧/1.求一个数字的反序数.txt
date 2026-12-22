@@ -1,0 +1,10 @@
+求一个数的反序数
+int Reverse(int x){
+    int revx=0;
+    while(x!=0){
+        revx *= 10;
+        revx =rev+(x%10);
+        x /= 10;
+    }
+    return revx;
+}

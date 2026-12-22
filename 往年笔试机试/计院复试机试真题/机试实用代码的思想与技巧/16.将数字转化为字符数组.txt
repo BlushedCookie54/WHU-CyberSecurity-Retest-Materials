@@ -1,0 +1,24 @@
+一、调用标准库实现
+	string s=to_string(int)；函数
+
+二、代码实现
+
+char* my_itoa(int num){	//将数字转化为字符串
+    	char *str;		//声明字符数组	
+	int i=0;		//数组下标
+	while(num!=0){	//对数字进行除10
+		str[i]=num%10+'0';	//余数作为字符数组中的一项
+		num=num/10;	
+		i++;
+	}
+	str[i]='\0';		//最后一位的下一位设置为NULL
+	i--;		//将数组下标调整到最后一位的位置
+	char temp;
+	for(int j=0;j<i;j++,i--){	//将得到的字符数组进行反转
+		temp=str[i];
+		str[i]=str[j];
+		str[j]=temp;
+	}
+	return str;		//返回字符数组
+}
+
